@@ -1,0 +1,15 @@
+# Classes compilées par javac
+out/
+*.class
+
+# Journaux
+*.log
+
+# Éditeurs et système
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Secrets : jamais dans Git
+*.env
