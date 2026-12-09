@@ -71,6 +71,10 @@ public class MenuConsole {
     private void ajouterVoiture() {
         String identifiant = lireTexte("Identifiant : ");
         // L'identifiant est vérifié dès sa saisie, avant de demander le reste (EF-02)
+        if (identifiant.isEmpty()) {
+            System.out.println("L'identifiant ne doit pas être vide.");
+            return;
+        }
         if (gestionVoitures.existe(identifiant)) {
             System.out.println("Une voiture porte déjà l'identifiant " + identifiant + ".");
             return;
