@@ -27,3 +27,13 @@ Fichiers : `sequence-ajout-voiture.puml`, `sequence-ajout-voiture.png`
 - **Séparation des responsabilités :** la règle « vitesse > 0 » est contrôlée par `GestionVoitures`, pas par l'interface (NF-04).
 
 Les noms de classes et de méthodes (`existe`, `ajouterVoiture`) devront être repris tels quels dans le diagramme de classes (exercice 2, question 2).
+
+## Partie 1 — Exercice 2, question 3, diagramme 2 : lancement d'une course
+
+Fichiers : `sequence-lancement-course.puml`, `sequence-lancement-course.png`, `sequence-lancement-course.svg`
+
+- **Participants :** l'Organisateur, `MenuConsole` (saisie et affichage), `GestionCourses` (règles de gestion), `Course`, `SimulateurSequentiel`, `Participation` (une par voiture inscrite) et le `Classement` créé en fin de simulation.
+- **Vérifications avant le départ :** deux fragments `alt` imbriqués séparent les cas d'erreur « aucune course créée » et « moins de deux voitures » (EF-16), refusés par `GestionCourses` avec une `IllegalStateException`, du cas nominal.
+- **Progression :** le simulateur récupère les participations et la distance totale auprès de `Course`, puis un fragment `loop` exécute les tours jusqu'à ce qu'une voiture soit arrivée. Un second `loop` fait avancer chaque participation non arrivée, dont la distance est plafonnée à la distance totale.
+- **Classement final :** `SimulateurSequentiel` crée le `Classement` (tri par tour d'arrivée, puis temps théorique, puis identifiant). `GestionCourses` termine la course, et `MenuConsole` affiche le gagnant, le classement, les distances et le nombre de tours.
+- **Séparation des responsabilités :** les règles de démarrage sont contrôlées par `GestionCourses`, pas par l'interface ; la simulation est isolée dans `SimulateurSequentiel`.
