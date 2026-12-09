@@ -19,13 +19,14 @@ public class GestionVoitures {
 
     // Méthodes
     public boolean existe(String identifiant) {
-        return voitures.containsKey(identifiant);
+        return voitures.containsKey(nettoyer(identifiant));
     }
 
     public Voiture ajouterVoiture(String identifiant, String nom, String marque, int vitesse) {
         verifierTexte(identifiant, "L'identifiant");
         verifierTexte(nom, "Le nom");
         verifierTexte(marque, "La marque");
+        identifiant = nettoyer(identifiant);
         if (existe(identifiant)) {
             throw new IllegalArgumentException("Une voiture porte déjà l'identifiant " + identifiant + ".");
         }
@@ -45,6 +46,7 @@ public class GestionVoitures {
     }
 
     public Voiture rechercher(String identifiant) {
+        identifiant = nettoyer(identifiant);
         Voiture v = voitures.get(identifiant);
         if (v == null) {
             throw new IllegalArgumentException("Aucune voiture ne porte l'identifiant " + identifiant + ".");
@@ -71,7 +73,7 @@ public class GestionVoitures {
     public void supprimerVoiture(String identifiant) {
         Voiture v = rechercher(identifiant);
         verifierNonEngagee(v);
-        voitures.remove(identifiant);
+        voitures.remove(v.getIdentifiant());
     }
 
     private void verifierNonEngagee(Voiture v) {
@@ -79,6 +81,14 @@ public class GestionVoitures {
             throw new IllegalStateException("La voiture " + v.getIdentifiant()
                     + " est inscrite à une course non terminée : elle ne peut pas être modifiée ni supprimée.");
         }
+    }
+
+    // Retire les espaces autour de l'identifiant : " V1" et "V1" désignent la même voiture
+    private static String nettoyer(String identifiant) {
+        if (identifiant == null) {
+            return null;
+        }
+        return identifiant.trim();
     }
 
     private static void verifierTexte(String valeur, String donnee) {
