@@ -25,7 +25,6 @@
 - Distance inférieure ou égale à 0 : saisie refusée avec un message explicite, nouvelle saisie demandée (EF-11).
 - Identifiant de voiture inconnu : message d'erreur, nouvelle sélection.
 - Voiture déjà inscrite à cette course : inscription refusée, message explicite (EF-14).
-- Moins de deux voitures sélectionnées : la configuration est refusée, l'application demande d'ajouter des voitures.
 - Choix invalide dans le menu (y compris texte au lieu d'un nombre) : message d'erreur, le menu est réaffiché (EF-30).
 
 **Postconditions**
