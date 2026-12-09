@@ -41,7 +41,7 @@
 
 **Déroulement nominal**
 1. L'utilisateur choisit « Démarrer la course » dans le menu.
-2. L'application valide la configuration et initialise la distance de chaque voiture à 0.
+2. L'application vérifie que la course compte au moins deux voitures (EF-16), puis initialise la distance de chaque voiture à 0.
 3. L'application fait progresser la simulation tour par tour : à chaque tour, chaque voiture non arrivée avance de sa vitesse en km/tour (EF-17).
 4. L'application affiche la progression de chaque participant à chaque tour. La distance affichée est plafonnée à la distance totale (EF-18, EF-19).
 5. L'application détecte les voitures qui franchissent la ligne d'arrivée. Une voiture arrivée ne progresse plus (EF-20).
