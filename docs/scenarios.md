@@ -36,7 +36,7 @@
 **Acteur** : organisateur (utilisateur de l'application console)
 
 **Préconditions**
-- Une course est créée et configurée (scénario 1 réussi), avec au moins deux voitures.
+- Une course est créée et configurée (scénario 1 réussi).
 - La course n'a pas encore été démarrée.
 
 **Déroulement nominal**
