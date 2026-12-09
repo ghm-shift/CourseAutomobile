@@ -28,7 +28,7 @@
 - Choix invalide dans le menu (y compris texte au lieu d'un nombre) : message d'erreur, le menu est réaffiché (EF-30).
 
 **Postconditions**
-- Succès : une course configurée existe (identifiant, nom, distance, au moins deux voitures différentes) et est prête à être démarrée. La course précédente est remplacée.
+- Succès : une course configurée existe (identifiant, nom, distance, voitures inscrites sans doublon) et est prête à être démarrée. La course précédente est remplacée.
 - Échec : aucune nouvelle course n'est créée, la course précédente et ses résultats restent consultables.
 
 ## Scénario 2 : lancement d'une course et consultation du classement
