@@ -34,7 +34,7 @@ else course existante
     Sim -> C : getDistanceTotale()
     C --> Sim : distanceTotale
     loop tant qu'une participation n'est pas arrivée (tour = 1, 2, ...)
-      Sim -> Sim : executerTour(participations, tour)
+      Sim -> Sim : executerTour(course, tour)
       loop pour chaque participation de la course
         Sim -> P : estArrivee()
         P --> Sim : boolean
