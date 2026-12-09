@@ -51,7 +51,6 @@
 9. L'utilisateur peut consulter à nouveau les résultats de la dernière course depuis le menu (EF-29).
 
 **Situations d'erreur**
-- Aucune course créée : démarrage refusé avec un message explicite, retour au menu.
 - Course comportant moins de deux voitures : démarrage refusé, message explicite (EF-16).
 - Consultation des résultats avant la fin d'une course : message « aucun résultat disponible ».
 - Tentative de modifier ou supprimer une voiture inscrite à une course non terminée : refusée, message explicite (EF-08, EF-09).
