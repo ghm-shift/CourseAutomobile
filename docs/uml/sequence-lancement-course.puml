@@ -12,7 +12,7 @@ participant ":SimulateurSequentiel" as Sim
 participant ":Participation" as P
 participant ":Classement" as Cl
 
-Org -> Menu : choisir « 7. Démarrer une course »
+Org -> Menu : choisir « Démarrer une course »
 Menu -> GC : demarrerCourse(sortie)
 GC -> GC : getCourseCourante()
 
@@ -29,8 +29,12 @@ else course existante
     GC -> C : demarrer()
     note right of C : état EN_COURS
     GC -> Sim : simuler(course, sortie)
+    Sim -> C : getParticipations()
+    C --> Sim : participations
+    Sim -> C : getDistanceTotale()
+    C --> Sim : distanceTotale
     loop tant qu'une participation n'est pas arrivée (tour = 1, 2, ...)
-      Sim -> Sim : executerTour(course, tour)
+      Sim -> Sim : executerTour(participations, tour)
       loop pour chaque participation de la course
         Sim -> P : estArrivee()
         P --> Sim : boolean
@@ -39,8 +43,9 @@ else course existante
           note right of P : distance plafonnée à la distance totale,\ntourArrivee renseigné à l'arrivée
         end
       end
-      Sim --> Org : affiche la progression du tour
+      note over Sim : affiche la progression du tour sur la sortie
     end
+    create Cl
     Sim -> Cl : new Classement(participations, distanceTotale, nombreToursTotal)
     note right of Cl : tri par tour d'arrivée, puis temps théorique,\npuis identifiant
     Sim --> GC : classement
