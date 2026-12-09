@@ -1,0 +1,41 @@
+@startuml sequence-ajout-voiture
+' Partie 1 — Exercice 2, question 3, diagramme 1 :
+' ajout d'une nouvelle voiture avec vérification de son identifiant
+skinparam shadowing false
+autonumber
+
+actor "Organisateur" as Org
+participant ":MenuConsole" as Menu
+participant ":GestionVoitures" as Gest
+participant "v : Voiture" as V
+
+Org -> Menu : choisir « 1. Ajouter une voiture »
+Menu --> Org : demander l'identifiant
+Org -> Menu : saisir identifiant
+Menu -> Gest : existe(identifiant)
+Gest --> Menu : boolean
+
+alt identifiant déjà enregistré (EF-02)
+  Menu --> Org : « Une voiture porte déjà l'identifiant … »
+else identifiant libre
+  Menu --> Org : demander nom et marque
+  Org -> Menu : saisir nom, marque
+  loop tant que la vitesse saisie n'est pas un nombre
+    Menu --> Org : demander la vitesse (km/tour)
+    Org -> Menu : saisir vitesse
+  end
+  Menu -> Gest : ajouterVoiture(identifiant, nom, marque, vitesse)
+  alt vitesse <= 0 (EF-03)
+    Gest --> Menu : IllegalArgumentException
+    Menu --> Org : « La vitesse doit être strictement positive. »
+  else vitesse > 0
+    create V
+    Gest -> V : new Voiture(identifiant, nom, marque, vitesse)
+    Gest -> Gest : enregistrer v
+    Gest --> Menu : v
+    Menu --> Org : « Voiture ajoutée : … »
+  end
+end
+
+Menu --> Org : réafficher le menu principal
+@enduml
