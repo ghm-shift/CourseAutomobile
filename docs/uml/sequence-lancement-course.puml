@@ -1,0 +1,53 @@
+@startuml sequence-lancement-course
+' Partie 1 — Exercice 2, question 3, diagramme 2 :
+' lancement d'une course, progression des voitures et classement final
+skinparam shadowing false
+autonumber
+
+actor "Organisateur" as Org
+participant ":MenuConsole" as Menu
+participant ":GestionCourses" as GC
+participant ":Course" as C
+participant ":SimulateurSequentiel" as Sim
+participant ":Participation" as P
+participant ":Classement" as Cl
+
+Org -> Menu : choisir « 7. Démarrer une course »
+Menu -> GC : demarrerCourse(sortie)
+GC -> GC : getCourseCourante()
+
+alt aucune course créée
+  GC --> Menu : IllegalStateException
+  Menu --> Org : message d'erreur, retour au menu
+else course existante
+  GC -> C : peutDemarrer()
+  C --> GC : boolean
+  alt moins de deux voitures (EF-16)
+    GC --> Menu : IllegalStateException
+    Menu --> Org : message d'erreur, retour au menu
+  else course démarrable
+    GC -> C : demarrer()
+    note right of C : état EN_COURS
+    GC -> Sim : simuler(course, sortie)
+    loop tant qu'une participation n'est pas arrivée (tour = 1, 2, ...)
+      Sim -> Sim : executerTour(course, tour)
+      loop pour chaque participation de la course
+        Sim -> P : estArrivee()
+        P --> Sim : boolean
+        alt participation non arrivée
+          Sim -> P : avancer(distanceTotale, tour)
+          note right of P : distance plafonnée à la distance totale,\ntourArrivee renseigné à l'arrivée
+        end
+      end
+      Sim --> Org : affiche la progression du tour
+    end
+    Sim -> Cl : new Classement(participations, distanceTotale, nombreToursTotal)
+    note right of Cl : tri par tour d'arrivée, puis temps théorique,\npuis identifiant
+    Sim --> GC : classement
+    GC -> C : terminer(classement)
+    note right of C : état TERMINEE
+    GC --> Menu : classement
+    Menu --> Org : affiche gagnant, classement,\ndistances et nombre de tours
+  end
+end
+@enduml
