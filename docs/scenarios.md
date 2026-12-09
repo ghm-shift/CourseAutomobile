@@ -16,7 +16,7 @@
 5. L'utilisateur saisit une distance strictement positive (EF-10, EF-11).
 6. L'application affiche la liste des voitures enregistrées.
 7. L'utilisateur sélectionne les voitures participantes, une par une, à l'aide de leur identifiant (EF-13).
-8. L'application vérifie qu'au moins deux voitures participent et qu'aucune n'est inscrite deux fois (EF-14).
+8. L'application vérifie qu'aucune voiture n'est inscrite deux fois (EF-14).
 9. L'application enregistre la course, qui remplace la course précédente (EF-12), et remet à zéro la distance de chaque voiture.
 10. L'utilisateur peut consulter les informations de la course (identifiant, nom, distance, participants) avant son démarrage (EF-15).
 
