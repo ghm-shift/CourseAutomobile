@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+import modele.Classement;
+import modele.Course;
 import modele.Voiture;
 import service.GestionCourses;
 import service.GestionVoitures;
@@ -32,7 +34,11 @@ public class MenuConsole {
                     case "3" -> rechercherVoiture();
                     case "4" -> modifierVoiture();
                     case "5" -> supprimerVoiture();
-                    case "6", "7", "8", "9", "10" -> System.out.println("Fonction disponible prochainement.");
+                    case "6" -> creerCourse();
+                    case "7" -> inscrireVoiture();
+                    case "8" -> afficherCourse();
+                    case "9" -> demarrerCourse();
+                    case "10" -> afficherResultats();
                     case "0" -> continuer = false;
                     default -> System.out.println("Choix invalide : entrez un nombre entre 0 et 10.");
                 }
@@ -123,6 +129,65 @@ public class MenuConsole {
         } catch (IllegalArgumentException | IllegalStateException e) {
             System.out.println(e.getMessage());
         }
+    }
+
+    private void creerCourse() {
+        String identifiant = lireTexte("Identifiant de la course : ");
+        String nom = lireTexte("Nom de la course : ");
+        int distance = lireEntier("Distance totale (km) : ");
+        try {
+            // La nouvelle course remplace la précédente et ses résultats (EF-12)
+            Course c = gestionCourses.creerCourse(identifiant, nom, distance);
+            System.out.println("Course créée : " + c.getIdentifiant() + " (" + c.getNom() + ", "
+                    + c.getDistanceTotale() + " km)");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void inscrireVoiture() {
+        String identifiant = lireTexte("Identifiant de la voiture à inscrire : ");
+        try {
+            Voiture v = gestionVoitures.rechercher(identifiant);
+            gestionCourses.inscrire(v);
+            System.out.println("Voiture " + v.getIdentifiant() + " inscrite à la course.");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void afficherCourse() {
+        Course c = gestionCourses.getCourseCourante();
+        if (c == null) {
+            System.out.println("Aucune course n'a été créée.");
+            return;
+        }
+        System.out.println(c);
+    }
+
+    private void demarrerCourse() {
+        try {
+            // La progression de chaque tour est affichée par le simulateur
+            Classement classement = gestionCourses.demarrerCourse(System.out);
+            System.out.println();
+            System.out.println(classement);
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void afficherResultats() {
+        Course c = gestionCourses.getCourseCourante();
+        if (c == null) {
+            System.out.println("Aucune course n'a été créée.");
+            return;
+        }
+        if (!c.estTerminee()) {
+            System.out.println("La course " + c.getIdentifiant() + " n'est pas encore terminée.");
+            return;
+        }
+        // Résultats de la dernière course terminée (EF-29)
+        System.out.println(c.getClassement());
     }
 
     private int lireEntier(String message) {
