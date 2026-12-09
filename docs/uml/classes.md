@@ -43,7 +43,13 @@ Seul le paquetage `ui` lit au clavier (NF-04). Le simulateur écrit la progressi
 | Au moins deux voitures (EF-16) | `Course.demarrer`, avec `peutDemarrer` |
 | Voiture engagée non modifiable (EF-08, EF-09) | `GestionVoitures.modifierVoiture` et `supprimerVoiture`, via `GestionCourses.estEngagee` |
 
-Chaque refus lève une `IllegalArgumentException` (ou `IllegalStateException` pour un état de course incorrect) avec un message explicite, que `MenuConsole` affiche (NF-07).
+Une donnée invalide lève une `IllegalArgumentException`, une action impossible dans l'état courant (course démarrée, voiture engagée, aucune course créée) une `IllegalStateException`. Le message est explicite et `MenuConsole` l'affiche (NF-07). Deux notes du diagramme indiquent quelle méthode lève quelle exception.
+
+**Attributs de référence.** Les liens entre classes (`voitures`, `courseCourante`, `simulateur`, `gestionCourses`, `rangs`) sont portés par les rôles des associations et ne sont pas répétés comme attributs dans les classes : ce serait une information dupliquée. Ils deviennent des attributs Java au moment du codage, du côté indiqué par la flèche de navigabilité (par exemple `Map<String, Voiture> voitures` dans `GestionVoitures`).
+
+## Mode automatique et code de sortie
+
+`Main.lancerModeAutomatique()` crée une course avec des voitures prédéfinies, la simule et renvoie le code de sortie : 0 si la course s'est terminée, 1 sinon. `main` transmet ce code à `System.exit`, ce que vérifient le pipeline Jenkins et le conteneur Docker (EF-31, NF-10).
 
 ## Cohérence avec les autres diagrammes
 
