@@ -1,0 +1,46 @@
+@startuml cas-utilisation
+' Partie 1 — Exercice 2, question 1 : diagramme de cas d'utilisation
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Organisateur\nde courses" as Org
+actor "Lanceur\nautomatique" as Auto
+
+rectangle "Course automobile" {
+  package "Gestion des voitures" {
+    usecase "Ajouter\nune voiture" as UC1
+    usecase "Afficher\nles voitures" as UC2
+    usecase "Rechercher\nune voiture" as UC3
+    usecase "Modifier\nune voiture" as UC4
+    usecase "Supprimer\nune voiture" as UC5
+  }
+  package "Courses" {
+    usecase "Créer\nune course" as UC6
+    usecase "Consulter la configuration\nde la course" as UC7
+    usecase "Démarrer\nune course" as UC8
+    usecase "Simuler\nla course" as UC9
+    usecase "Consulter\nles résultats" as UC10
+    usecase "Lancer une simulation\nautomatique" as UC11
+  }
+}
+
+Org -- UC1
+Org -- UC2
+Org -- UC3
+Org -- UC4
+Org -- UC5
+Org -- UC6
+Org -- UC8
+Org -- UC10
+Auto -- UC11
+
+UC6 <.. UC7 : <<extend>>
+UC8 ..> UC9 : <<include>>
+UC11 ..> UC9 : <<include>>
+
+note bottom of UC7
+  condition : {l'organisateur demande
+  l'affichage avant le démarrage}
+  point d'extension : fin de la configuration
+end note
+@enduml

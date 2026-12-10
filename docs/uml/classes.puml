@@ -1,0 +1,161 @@
+@startuml classes
+' Partie 1 — Exercice 2, question 2 : diagramme de classes
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "modele" {
+  class Voiture {
+    - identifiant : String {readOnly}
+    - nom : String
+    - marque : String
+    - vitesse : int
+    + Voiture(identifiant : String, nom : String, marque : String, vitesse : int)
+    + getIdentifiant() : String
+    + getNom() : String
+    + getMarque() : String
+    + getVitesse() : int
+    + setNom(nom : String) : void
+    + setMarque(marque : String) : void
+    + setVitesse(vitesse : int) : void
+    + toString() : String
+  }
+
+  class Participation {
+    - distanceParcourue : int
+    - tourArrivee : int
+    + Participation(voiture : Voiture)
+    + avancer(distanceTotale : int, tour : int) : void
+    + estArrivee() : boolean
+    + tempsTheorique(distanceTotale : int) : double
+    + getVoiture() : Voiture
+    + getDistanceParcourue() : int
+    + getTourArrivee() : int
+  }
+
+  class Course {
+    - identifiant : String {readOnly}
+    - nom : String
+    - distanceTotale : int
+    - etat : EtatCourse
+    + Course(identifiant : String, nom : String, distanceTotale : int)
+    + inscrire(voiture : Voiture) : void
+    + contient(voiture : Voiture) : boolean
+    + peutDemarrer() : boolean
+    + demarrer() : void
+    + terminer(classement : Classement) : void
+    + estTerminee() : boolean
+    + getIdentifiant() : String
+    + getNom() : String
+    + getEtat() : EtatCourse
+    + getParticipations() : List<Participation>
+    + getClassement() : Classement
+    + getDistanceTotale() : int
+  }
+
+  enum EtatCourse <<enumeration>> {
+    CONFIGUREE
+    EN_COURS
+    TERMINEE
+  }
+
+  class Classement {
+    - nombreToursTotal : int
+    + Classement(participations : List<Participation>, distanceTotale : int, nombreToursTotal : int)
+    + getGagnant() : Participation
+    + getRangs() : List<Participation>
+    + getNombreToursTotal() : int
+  }
+}
+
+package "service" {
+  class GestionVoitures {
+    + GestionVoitures(gestionCourses : GestionCourses)
+    + existe(identifiant : String) : boolean
+    + ajouterVoiture(identifiant : String, nom : String, marque : String, vitesse : int) : Voiture
+    + lister() : List<Voiture>
+    + rechercher(identifiant : String) : Voiture
+    + modifierVoiture(identifiant : String, nom : String, marque : String, vitesse : int) : void
+    + supprimerVoiture(identifiant : String) : void
+  }
+
+  class GestionCourses {
+    + GestionCourses(simulateur : SimulateurSequentiel)
+    + creerCourse(identifiant : String, nom : String, distanceTotale : int) : Course
+    + inscrire(voiture : Voiture) : void
+    + estEngagee(voiture : Voiture) : boolean
+    + demarrerCourse(sortie : PrintStream) : Classement
+    + getCourseCourante() : Course
+  }
+
+  class SimulateurSequentiel {
+    + simuler(course : Course, sortie : PrintStream) : Classement
+    - executerTour(course : Course, tour : int) : void
+  }
+}
+
+package "ui" {
+  class MenuConsole {
+    - scanner : Scanner
+    + MenuConsole(gestionVoitures : GestionVoitures, gestionCourses : GestionCourses, scanner : Scanner)
+    + lancer() : void
+    - afficherMenu() : void
+    - lireEntier(message : String) : int
+    - lireTexte(message : String) : String
+  }
+
+  class Main {
+    + {static} main(args : String[]) : void
+    - {static} lancerModeAutomatique() : int
+  }
+}
+
+Course "1" *-- "0..*" Participation : participations >
+Participation "0..*" --> "1" Voiture : voiture >
+Course "1" *-- "0..1" Classement : classement >
+Classement "0..1" --> "1..*" Participation : rangs {ordered} >
+Course ..> EtatCourse
+
+GestionVoitures "1" o-- "0..*" Voiture : voitures >
+GestionCourses "1" *-- "0..1" Course : courseCourante >
+GestionCourses "1" --> "1" SimulateurSequentiel : simulateur >
+GestionVoitures "1" --> "1" GestionCourses : gestionCourses >
+
+MenuConsole "1" --> "1" GestionVoitures : gestionVoitures >
+MenuConsole "1" --> "1" GestionCourses : gestionCourses >
+Main ..> MenuConsole : <<create>>
+
+note bottom of Participation
+  La distance parcourue dépend d'une course,
+  pas de la voiture : elle est stockée ici
+  et repart de 0 à chaque nouvelle course.
+  tourArrivee = 0 tant que la voiture n'est pas arrivée.
+end note
+
+note right of Course
+  <b>Exceptions levées</b>
+  Course() : IllegalArgumentException si distanceTotale <= 0
+  inscrire() : IllegalArgumentException si la voiture est déjà inscrite,
+               IllegalStateException si la course a démarré
+  demarrer() : IllegalStateException si moins de 2 voitures
+end note
+
+note left of GestionVoitures
+  <b>Exceptions levées</b>
+  ajouterVoiture() : IllegalArgumentException si l'identifiant
+                     existe déjà ou si vitesse <= 0
+  modifierVoiture(), supprimerVoiture() :
+    IllegalArgumentException si la voiture est inconnue,
+    IllegalStateException si elle est engagée
+    dans une course non terminée
+  Voiture.setVitesse() : IllegalArgumentException si vitesse <= 0
+  GestionCourses.inscrire(), demarrerCourse() :
+    IllegalStateException si aucune course n'est créée
+end note
+
+note right of Main
+  lancerModeAutomatique() renvoie le code de sortie :
+  0 si la course s'est terminée, 1 sinon.
+  main() le transmet à System.exit(code).
+end note
+@enduml
