@@ -41,12 +41,12 @@ Quand une voiture atteint la distance totale, son thread appelle `classement.enr
 
 Ferrari est toujours première et Renault toujours dernière. Le classement n'est donc pas toujours le même. En partie 1, deux voitures arrivées au même tour sont départagées par une règle fixe : temps théorique, puis identifiant (EF-24, EF-25). BMW (V2) serait donc toujours devant Alpine (V4), et le résultat est déterministe (NF-03). En partie 2, le classement est l'ordre réel dans lequel les threads appellent `enregistrer()` : les deux threads font leur dernier déplacement au même moment, et c'est l'ordonnanceur qui décide lequel prend le verrou en premier.
 
-## Choix retenu (mise à jour)
+## Choix retenu 
 
-Lancement (Windows, cmd, depuis la racine du dépôt) :
+Lancement (Linux, depuis la racine du dépôt) :
 
-```bat
-javac -encoding UTF-8 -d out src\main\java\modele\*.java src\main\java\service\*.java src\main\java\ui\*.java
+```bash
+javac -encoding UTF-8 -d out $(find src/main/java -name "*.java")
 java -cp out ui.MainConcurrent
 java -cp out ui.MainPool
 ```
