@@ -16,7 +16,7 @@ docker ps -a
 
 `docker ps` seul n'affiche que les conteneurs en cours d'exécution. L'option `-a` ajoute les conteneurs arrêtés. Notre conteneur `course-automobile-run` apparaît avec le statut `Exited (0)` : il s'est arrêté normalement après la course.
 
-![docker ps -a](captures/partie3-ex4-conteneur/q1-docker-ps-a.png)
+![docker ps -a](../captures/partie3-ex4-conteneur/q1-docker-ps-a.png)
 
 ### 2. Consulter les logs de la simulation
 
@@ -26,7 +26,7 @@ docker logs course-automobile-run
 
 Cette commande affiche tout ce que le programme a écrit sur sa sortie standard : la configuration de la course, les tours, le vainqueur (V2 Eclair) et le classement final.
 
-![docker logs](captures/partie3-ex4-conteneur/q1-docker-logs.png)
+![docker logs](../captures/partie3-ex4-conteneur/q1-docker-logs.png)
 
 ### 3. Vérifier le code de sortie
 
@@ -36,13 +36,13 @@ docker inspect course-automobile-run --format "{{.State.ExitCode}}"
 
 La commande affiche `0` : le programme s'est terminé sans erreur (convention Unix : 0 = succès).
 
-![code de sortie](captures/partie3-ex4-conteneur/q1-exit-code.png)
+![code de sortie](../captures/partie3-ex4-conteneur/q1-exit-code.png)
 
 ### 4. Pipeline Jenkins de bout en bout
 
 Capture du pipeline Jenkins exécuté de bout en bout : compilation, tests, package, archivage, puis construction de l'image, lancement du conteneur et vérification.
 
-![pipeline Jenkins](captures/partie3-ex4-conteneur/q1-jenkins-pipeline.png)
+![pipeline Jenkins](../captures/partie3-ex4-conteneur/q1-jenkins-pipeline.png)
 
 ## Question 2 — Compréhension
 
