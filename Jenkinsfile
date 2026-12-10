@@ -7,7 +7,6 @@ pipeline {
     }
 
     triggers {
-        // Interroge GitHub environ toutes les 5 minutes et lance un build s'il y a un nouveau commit
         pollSCM('H/5 * * * *')
     }
 
