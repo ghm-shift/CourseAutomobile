@@ -39,7 +39,7 @@ public class Participation {
             return;
         }
 
-        distanceParcourue = distanceParcourue + voiture.getVitesse() + 1;
+        distanceParcourue = distanceParcourue + voiture.getVitesse();
         if (distanceParcourue >= distanceTotale) {
             // Distance plafonnée à la distance totale (EF-19), tour d'arrivée enregistré (EF-21)
             distanceParcourue = distanceTotale;
