@@ -13,6 +13,8 @@ pipeline {
     environment {
         LANG = 'C.UTF-8'
         JAR = 'out/course-automobile.jar'
+        IMAGE = 'course-automobile'
+        CONTENEUR = 'course-automobile-run'
     }
 
     stages {
@@ -26,7 +28,7 @@ pipeline {
             steps {
                 sh 'rm -rf out/classes'
                 sh 'mkdir -p out/classes'
-                sh 'javac -encoding UTF-8 -d out/classes $(find src/main/java -name "*.java")'
+                sh 'javac --release 17 -encoding UTF-8 -d out/classes $(find src/main/java -name "*.java")'
             }
         }
 
@@ -48,10 +50,30 @@ pipeline {
                 archiveArtifacts artifacts: 'out/*.jar'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t $IMAGE .'
+            }
+        }
+
+        stage('Docker Run') {
+            steps {
+                sh 'docker rm -f $CONTENEUR || true'
+                sh 'docker run --name $CONTENEUR $IMAGE'
+            }
+        }
+
+        stage('Vérification') {
+            steps {
+                sh 'test "$(docker inspect $CONTENEUR --format \'{{.State.ExitCode}}\')" = "0"'
+                sh 'docker logs $CONTENEUR | grep -q "Classement"'
+            }
+        }
     }
 
     post {
-        success { echo 'VALIDATION REUSSIE : compilation, tests et jar OK' }
+        success { echo 'VALIDATION REUSSIE : compilation, tests, jar et conteneur Docker OK' }
         failure { echo 'VALIDATION ECHOUEE : consulter Console Output' }
     }
 }
