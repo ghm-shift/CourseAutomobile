@@ -40,7 +40,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                sh 'jar --create --file $JAR -C out/classes .'
+                sh 'jar --create --file $JAR --main-class ui.Main -C out/classes .'
             }
         }
 
